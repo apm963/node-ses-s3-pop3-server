@@ -224,6 +224,9 @@ export class Pop3Handler {
     performLogin(pass) {
         const username = this.username;
         // TODO: Validate login
+        if (username === 'second-user@example.com') {
+            this.s3ObjectPrefix = 'second-user';
+        }
         if (pass === 'test') { // username === 'test' && pass === 'pass'
             return true;
         }
